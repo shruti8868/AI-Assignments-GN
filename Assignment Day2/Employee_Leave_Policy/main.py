@@ -10,6 +10,10 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Employee Leave Policy Management System")
 
+@app.get("/")
+def home():
+    return{"message":"Welcome to Employee Leave Policy Management"}
+
 
 @app.post(
         "/leaves", response_model=RecordResponse, status_code=201
